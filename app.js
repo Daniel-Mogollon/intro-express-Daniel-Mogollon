@@ -1,9 +1,24 @@
-const express = require('express');  
-const app = express();  
-const port = 3000; 
-app.get("/", (_, res) => { 
-res.send("Hola , estamos aprendiendo express con la ficha 3407184"); 
-});  
-app.listen(port, () => { 
-console.log( `Servidor en funcionamiento en el puerto:  `); 
+const express = require('express');
+const app = express();
+const PORT = 3000;
+
+app.use(express.json());
+
+app.get('/datos', (req, res) => {
+  res.json({
+    datosPersonales: {
+      name: "Daniel",
+      apellido: "Mogollon",
+      listaTelefonos: ["3001234567"]
+    },
+    datosPrograma: {
+      name: "Análisis y Desarrollo de Software",
+      tipoPrograma: "Tecnólogo",
+      ficha: "1234567"
+    }
+  });
+});
+
+app.listen(PORT, () => {
+  console.log(`Servidor escuchando en http://localhost:${PORT}`);
 });
